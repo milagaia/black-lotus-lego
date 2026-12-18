@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Lotus LEGO build guide</title>
+<meta name="claude:search" content="A step-by-step LEGO building instructions viewer for a brick-built Black Lotus card. Page through the steps with Next and Previous buttons, swipes or arrow keys, see the parts each step needs, and tap any photo to zoom and pan it. Dark card-frame look with brown and lotus-blue accents, like a digital instruction booklet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15120e;--panel:#221b14;--line:#3a2d20;--brown:#7a5233;--ink:#f4eee5;--mute:#b9aa95;--blue:#5763e6;--blue2:#8f99ff;--green:#7da23f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+h1,h2{font-family:"Goudy Bookletter 1911",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,select{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+
+header{flex:none;display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+header .brand{font-family:"Goudy Bookletter 1911",Georgia,serif;font-size:20px;white-space:nowrap}
+header .where{color:var(--mute);font-size:14px;margin-left:auto;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{flex:none;height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue2));transition:width .25s}
+
+.deck{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:16px}
+.in{max-width:1240px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:14px}
+
+.tag{color:var(--blue2);font-size:14px;font-weight:600}
+.slide h2{font-size:clamp(32px,6vw,48px)}
+.sub{color:var(--mute);margin:4px 0 0;max-width:62ch}
+
+.grid{flex:1;display:grid;align-content:start;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.grid.solo,.grid.duo{grid-template-columns:minmax(0,1fr)}
+.grid.duo .main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.main{display:grid;gap:12px}
+.parts{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px}
+.parts h3{margin:0;font-size:14px;font-weight:600;color:var(--mute)}
+
+.ph{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#2b241c;cursor:zoom-in}
+.ph img{display:block;width:100%;height:auto;max-height:68dvh;object-fit:contain;background:#2b241c}
+.ph .z{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:rgba(10,8,6,.7);display:grid;place-items:center}
+.ph .z svg{width:18px;height:18px}
+
+.cover .in,.part .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px}
+.cover h2{font-size:clamp(44px,9vw,76px)}
+.cover .ph img,.part .ph img{max-height:76dvh}
+.cover .ph,.part .ph{border:6px solid var(--brown);border-radius:16px;max-width:460px;justify-self:center}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.hint{color:var(--mute);font-size:14px;margin-top:18px}
+
+footer{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+footer .btn{flex:none}
+footer .btn.go{margin-left:auto;min-width:120px}
+footer select{flex:1;max-width:320px;min-height:48px;font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+
+@media(max-width:760px){
+  header .brand{font-size:18px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .ph img{max-height:56dvh}
+  .parts .ph img{max-height:40dvh}
+  .cover .in,.part .in{grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
+  .cover .ph img,.part .ph img{max-height:46dvh}
+  .cover .ph,.part .ph{max-width:300px}
+  footer .lbl{display:none}
+}
+
+/* zoom viewer */
+.zv{position:fixed;inset:0;z-index:10;background:#0b0907;display:none;touch-action:none;overflow:hidden;user-select:none}
+.zv.on{display:block}
+.zv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform;-webkit-user-drag:none}
+.zv .tb{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px);background:linear-gradient(#0b0907e6,#0b090700)}
+.zv .tb span{color:var(--mute);font-size:14px;margin-right:auto;padding-left:4px}
+.zv .bb{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#0b090700,#0b0907e6)}
+.ib{width:48px;height:48px;border-radius:12px;border:1px solid #3a2d20;background:rgba(34,27,20,.92);cursor:pointer;display:grid;place-items:center;font-size:22px;line-height:1}
+.ib:disabled{opacity:.3}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Black Lotus</div>
+  <div class="where" id="where">Build guide</div>
+</header>
+<div class="bar"><i id="prog"></i></div>
+<main class="deck" id="deck" aria-label="Build steps"></main>
+<footer>
+  <button class="btn" id="prev" aria-label="Previous step">&larr;<span class="lbl"> Back</span></button>
+  <select id="jump" aria-label="Jump to step"></select>
+  <button class="btn go" id="next">Next &rarr;</button>
+</footer>
+
+<div class="zv" id="zv" role="dialog" aria-modal="true" aria-label="Zoomed photo">
+  <img id="zimg" alt="">
+  <div class="tb">
+    <span id="zcap"></span>
+    <button class="ib" id="zclose" aria-label="Close">&times;</button>
+  </div>
+  <div class="bb">
+    <button class="ib" id="zprev" aria-label="Previous photo">&lsaquo;</button>
+    <button class="ib" id="zout" aria-label="Zoom out">&minus;</button>
+    <button class="ib" id="zfit" aria-label="Fit to screen">&#x2922;</button>
+    <button class="ib" id="zin" aria-label="Zoom in">+</button>
+    <button class="ib" id="znext" aria-label="Next photo">&rsaquo;</button>
+  </div>
+</div>
+
+<script>
+{
+// ---- content (from instructions.pptx) ----
+const F='Card frame',L='Lotus scene',A='Final assembly';
+const S=[
+  {t:'cover',title:'Black Lotus',sub:'A brick-built version of the Magic: The Gathering card. Follow the steps in order — tap any photo to zoom in.',main:['image1.png']},
+  {t:'part',tag:'Part 1',title:F,sub:'7 steps — the brown border and text box',main:['image2.jpeg']},
+  {t:'step',part:F,n:1,main:['image4.jpeg'],parts:['image3.jpeg']},
+  {t:'step',part:F,n:2,main:['image6.jpeg'],parts:['image5.jpeg']},
+  {t:'step',part:F,n:3,main:['image8.jpeg'],parts:['image7.jpeg']},
+  {t:'step',part:F,n:4,main:['image10.jpeg'],parts:['image9.jpeg']},
+  {t:'step',part:F,n:5,main:['image12.jpeg'],parts:['image11.jpeg']},
+  {t:'step',part:F,n:6,main:['image13.jpeg'],parts:[]},
+  {t:'step',part:F,n:7,main:['image16.jpeg'],parts:['image14.jpeg','image15.jpeg']},
+  {t:'part',tag:'Part 2',title:L,sub:'Grass base, then the lotus flower',main:['image17.jpeg']},
+  {t:'step',part:L,n:1,main:['image19.jpeg'],parts:['image18.jpeg']},
+  {t:'step',part:L,n:2,main:['image21.jpeg'],parts:['image20.jpeg']},
+  {t:'step',part:L,n:3,main:['image23.jpeg'],parts:['image22.jpeg']},
+  {t:'step',part:L,n:4,main:['image25.jpeg'],parts:['image24.jpeg']},
+  {t:'step',part:L,n:5,main:['image27.jpeg'],parts:['image26.jpeg']},
+  {t:'step',part:L,check:'Check: grass base, front and back',main:['image28.jpeg','image29.jpeg'],parts:[]},
+  {t:'step',part:L,n:6,main:['image31.jpeg'],parts:['image30.jpeg']},
+  {t:'step',part:L,n:7,main:['image33.jpeg'],parts:['image32.jpeg']},
+  {t:'step',part:L,n:8,main:['image35.jpeg'],parts:['image34.jpeg']},
+  {t:'step',part:L,n:9,main:['image37.jpeg'],parts:['image36.jpeg']},
+  {t:'step',part:L,n:10,main:['image38.jpeg','image39.jpeg'],parts:[]},
+  {t:'step',part:L,n:11,main:['image41.jpeg'],parts:['image40.jpeg']},
+  {t:'step',part:L,n:12,main:['image43.jpeg'],parts:['image42.jpeg']},
+  {t:'step',part:L,n:13,main:['image44.jpeg','image45.jpeg'],parts:[]},
+  {t:'step',part:A,n:14,main:['image46.jpeg'],parts:[]},
+  {t:'step',part:A,n:15,main:['image48.jpeg'],parts:['image47.jpeg']},
+  {t:'step',part:A,n:16,main:['image50.jpeg'],parts:['image49.jpeg']},
+  {t:'part',tag:'Finished',title:'All done!',sub:'All three parts assembled into the card.',main:['image51.jpeg'],end:true}
+];
+const label=s=>s.t==='cover'?'Start':s.t==='part'?(s.end?'Finished build':s.tag+' · '+s.title):(s.check?s.part+' · check':s.part+' · Step '+s.n);
+const id=i=>'page-'+(i+1);
+
+// ---- render ----
+const zoomIcon='<span class="z" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></span>';
+const ph=(src,i,k,alt,eager)=>`<button class="ph" data-s="${i}" data-k="${k}" aria-label="Zoom: ${alt}"><img src="img/${src}" alt="${alt}" ${eager?'':'loading="lazy"'} decoding="async">${zoomIcon}</button>`;
+const deck=document.getElementById('deck');
+deck.innerHTML=S.map((s,i)=>{
+  const near=i<3;
+  if(s.t!=='step'){
+    return `<section class="slide ${s.t==='cover'?'cover':'part'}" id="${id(i)}"><div class="in">
+      <div>${s.tag?`<div class="tag">${s.tag}</div>`:'<div class="tag">LEGO build guide</div>'}<h2>${s.title}</h2><p class="sub">${s.sub}</p>
+      ${s.t==='cover'?`<div class="cta"><button class="btn go" data-go="1">Start building &rarr;</button><button class="btn" id="resume" hidden></button></div><p class="hint">Swipe or use the arrow keys to move between steps.</p>`:''}
+      ${s.end?`<div class="cta"><button class="btn" data-go="0">Back to the start</button></div>`:''}</div>
+      ${ph(s.main[0],i,0,s.title,near)}
+    </div></section>`;
+  }
+  const name=s.check||'Step '+s.n, cls=s.parts.length?'':(s.main.length>1?'duo':'solo');
+  let k=0;
+  const mains=s.main.map(m=>ph(m,i,k++,name+' — build',near)).join('');
+  const parts=s.parts.length?`<aside class="parts"><h3>Parts for this step</h3>${s.parts.map(p=>ph(p,i,k++,name+' — parts',near)).join('')}</aside>`:'';
+  return `<section class="slide" id="${id(i)}"><div class="in">
+    <div><div class="tag">${s.part}</div><h2>${name}</h2></div>
+    <div class="grid ${cls}"><div class="main">${mains}</div>${parts}</div>
+  </div></section>`;
+}).join('');
+
+const jump=document.getElementById('jump');
+jump.innerHTML=S.map((s,i)=>`<option value="${i}">${label(s)}</option>`).join('');
+
+// ---- navigation ----
+const prev=document.getElementById('prev'),next=document.getElementById('next'),where=document.getElementById('where'),prog=document.getElementById('prog');
+let cur=0;
+const store=(k,v)=>{try{v===undefined?v=localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){v=null}return v};
+function setCur(i){
+  if(i===cur&&jump.value==String(i))return;
+  cur=i;
+  jump.value=i;
+  prev.disabled=i===0;
+  next.disabled=i===S.length-1;
+  where.textContent=label(S[i]);
+  prog.style.width=(i/(S.length-1)*100)+'%';
+  try{history.replaceState(null,'','#'+id(i))}catch(e){}
+  if(i>0)store('lotus-step',i);
+}
+function go(i,smooth=true){
+  i=Math.max(0,Math.min(S.length-1,i));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  deck.scrollTo({left:i*deck.clientWidth,behavior:smooth&&!reduce?'smooth':'auto'});
+  setCur(i);
+}
+let st;
+deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur)setCur(i)},60)},{passive:true});
+addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth}));
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur+1);
+jump.onchange=()=>go(+jump.value,false);
+deck.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+addEventListener('keydown',e=>{
+  if(zv.classList.contains('on'))return;
+  if(e.target===jump)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+});
+const fromHash=()=>{const m=/^#page-(\d+)$/.exec(location.hash);return m?Math.min(S.length,+m[1])-1:-1};
+addEventListener('hashchange',()=>{if(zv.classList.contains('on'))closeZoom();const i=fromHash();if(i>=0&&i!==cur)go(i,false)});
+
+// resume button on the cover
+const saved=+store('lotus-step')||0, resume=document.getElementById('resume');
+if(saved>1&&saved<S.length){resume.hidden=false;resume.textContent='Continue: '+label(S[saved]);resume.onclick=()=>go(saved)}
+
+// ---- zoom viewer ----
+const zv=document.getElementById('zv'),zimg=document.getElementById('zimg'),zcap=document.getElementById('zcap');
+let list=[],li=0,s=1,fit=1,x=0,y=0,lastFocus=null;
+const W=()=>zv.clientWidth,H=()=>zv.clientHeight;
+function apply(){zimg.style.transform=`translate(${x}px,${y}px) scale(${s})`}
+function clamp(){
+  const w=zimg.naturalWidth*s,h=zimg.naturalHeight*s;
+  x=w<=W()?(W()-w)/2:Math.min(0,Math.max(W()-w,x));
+  y=h<=H()?(H()-h)/2:Math.min(0,Math.max(H()-h,y));
+}
+function fitImg(){
+  if(!zimg.naturalWidth)return;
+  fit=Math.min(W()/zimg.naturalWidth,(H()-130)/zimg.naturalHeight,4);
+  s=fit;clamp();apply();
+}
+function zoomAt(f,px,py){
+  const ns=Math.max(fit,Math.min(fit*8,s*f));
+  x=px-(px-x)*(ns/s);y=py-(py-y)*(ns/s);s=ns;clamp();apply();
+}
+function show(k){
+  li=(k+list.length)%list.length;
+  const b=list[li];
+  zimg.onload=fitImg;
+  zimg.src=b.querySelector('img').src;
+  if(zimg.complete)fitImg();
+  zcap.textContent=label(S[+b.dataset.s])+(list.length>1?` · photo ${li+1} of ${list.length}`:'');
+  document.getElementById('zprev').disabled=document.getElementById('znext').disabled=list.length<2;
+}
+function openZoom(btn){
+  lastFocus=btn;
+  list=[...deck.querySelectorAll(`.ph[data-s="${btn.dataset.s}"]`)];
+  zv.classList.add('on');
+  show(list.indexOf(btn));
+  document.getElementById('zclose').focus();
+}
+function closeZoom(){zv.classList.remove('on');zimg.removeAttribute('src');lastFocus?.focus()}
+deck.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)openZoom(b)});
+document.getElementById('zclose').onclick=closeZoom;
+document.getElementById('zin').onclick=()=>zoomAt(1.6,W()/2,H()/2);
+document.getElementById('zout').onclick=()=>zoomAt(1/1.6,W()/2,H()/2);
+document.getElementById('zfit').onclick=fitImg;
+document.getElementById('zprev').onclick=()=>show(li-1);
+document.getElementById('znext').onclick=()=>show(li+1);
+addEventListener('resize',()=>{if(zv.classList.contains('on'))fitImg()});
+addEventListener('keydown',e=>{
+  if(!zv.classList.contains('on'))return;
+  if(e.key==='Escape')closeZoom();
+  else if(e.key==='+'||e.key==='=')zoomAt(1.4,W()/2,H()/2);
+  else if(e.key==='-')zoomAt(1/1.4,W()/2,H()/2);
+  else if(e.key==='0')fitImg();
+  else if(e.key==='ArrowRight'&&list.length>1)show(li+1);
+  else if(e.key==='ArrowLeft'&&list.length>1)show(li-1);
+});
+zv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*0.0018),e.clientX,e.clientY)},{passive:false});
+
+// pan, pinch and double-tap
+const pts=new Map();let lastD=0,lastM=null,tapT=0,tapX=0,tapY=0,moved=0;
+const isCtl=t=>t.closest('.tb,.bb');
+zv.addEventListener('pointerdown',e=>{
+  if(isCtl(e.target))return;
+  zv.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  moved=0;
+  if(pts.size===2){const [a,b]=[...pts.values()];lastD=Math.hypot(a.x-b.x,a.y-b.y);lastM={x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+});
+zv.addEventListener('pointermove',e=>{
+  const p=pts.get(e.pointerId);if(!p)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;
+  p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===1){x+=dx;y+=dy;clamp();apply()}
+  else if(pts.size===2){
+    const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    if(lastD){x+=m.x-lastM.x;y+=m.y-lastM.y;zoomAt(d/lastD,m.x,m.y)}
+    lastD=d;lastM=m;
+  }
+});
+const up=e=>{
+  if(!pts.has(e.pointerId))return;
+  pts.delete(e.pointerId);
+  if(pts.size<2)lastD=0;
+  if(e.type==='pointerup'&&pts.size===0&&moved<10){
+    const now=Date.now();
+    if(now-tapT<320&&Math.hypot(e.clientX-tapX,e.clientY-tapY)<30){
+      s>fit*1.05?fitImg():zoomAt(2.5,e.clientX,e.clientY);tapT=0;
+    }else{tapT=now;tapX=e.clientX;tapY=e.clientY}
+  }
+};
+zv.addEventListener('pointerup',up);zv.addEventListener('pointercancel',up);
+
+// ---- start ----
+function start(d){
+  const h=fromHash(), i=h>=0?h:(d&&Number.isInteger(d.i)?d.i:0);
+  requestAnimationFrame(()=>go(i,false));
+}
+window.claude?.hot?.snapshot?.(()=>({i:cur}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
