@@ -63,6 +63,7 @@ footer select{flex:1;max-width:320px;min-height:48px;font-size:16px;background:v
   header .brand{font-size:18px}
   .grid{grid-template-columns:minmax(0,1fr)}
   .ph img{max-height:56dvh}
+  .parts{order:-1}
   .parts .ph img{max-height:40dvh}
   .cover .in,.part .in{grid-template-columns:minmax(0,1fr);gap:16px;align-content:start}
   .cover .ph img,.part .ph img{max-height:46dvh}
@@ -245,7 +246,8 @@ function show(k){
 }
 function openZoom(btn){
   lastFocus=btn;
-  list=[...deck.querySelectorAll(`.ph[data-s="${btn.dataset.s}"]`)];
+  const r=b=>b.getBoundingClientRect();
+  list=[...deck.querySelectorAll(`.ph[data-s="${btn.dataset.s}"]`)].sort((a,b)=>(r(a).top-r(b).top)||(r(a).left-r(b).left));
   zv.classList.add('on');
   show(list.indexOf(btn));
   document.getElementById('zclose').focus();
